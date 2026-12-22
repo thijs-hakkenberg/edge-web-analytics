@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+.wrangler/
+.dev.vars*
+.DS_Store
+
+# Notes for one deployment stay on the machine they are for (ADR 027).
+/docs/local/

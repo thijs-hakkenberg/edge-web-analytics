@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/edge-web-analytics/visitor-state.schema.json",
+  "title": "Visitor state cookie",
+  "description": "The value of the vs cookie (ADR 005): version, last-seen date, entry week, first source, step per funnel, landing group, visits, flags and variant. Untrusted when it comes back.",
+  "type": "string",
+  "maxLength": 160,
+  "pattern": "^1\\.\\d{8}\\.\\d{4}W\\d{2}\\.[a-z0-9_-]+\\.([a-z]\\d)+\\.[a-z0-9_-]+\\.e[1-4]\\.([a-z][01])*(\\.x[a-z])?$"
+}

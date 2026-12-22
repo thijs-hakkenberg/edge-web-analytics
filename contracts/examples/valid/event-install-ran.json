@@ -1,0 +1,15 @@
+{
+  "schema": "analytics-event",
+  "value": {
+    "id": "i1",
+    "schema": 1,
+    "name": "install_ran",
+    "at": "2026-12-17T10:12:13Z",
+    "country": "NL",
+    "data": {
+      "version": "1.2.0",
+      "platform": "linux-x86_64",
+      "automated": false
+    }
+  }
+}

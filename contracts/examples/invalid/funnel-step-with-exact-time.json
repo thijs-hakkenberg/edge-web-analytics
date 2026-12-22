@@ -1,0 +1,19 @@
+{
+  "schema": "analytics-event",
+  "value": {
+    "id": "k1",
+    "schema": 1,
+    "name": "funnel_step",
+    "at": "2026-12-17T10:12:13Z",
+    "funnel": {
+      "id": "adopt",
+      "version": 1,
+      "step": "copy_command"
+    },
+    "cohort": {
+      "dimension": "source",
+      "value": "hn",
+      "entryWeek": "2026-W51"
+    }
+  }
+}

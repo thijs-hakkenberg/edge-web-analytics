@@ -1,0 +1,16 @@
+{
+  "schema": "tool-request",
+  "value": {
+    "tool": "query_metric",
+    "arguments": {
+      "metric": "visits",
+      "period": {
+        "from": "2026-12-14",
+        "to": "2026-12-20"
+      },
+      "by": [
+        "source"
+      ]
+    }
+  }
+}

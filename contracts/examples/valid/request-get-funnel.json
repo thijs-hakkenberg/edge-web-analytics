@@ -1,0 +1,14 @@
+{
+  "schema": "tool-request",
+  "value": {
+    "tool": "get_funnel",
+    "arguments": {
+      "funnel": "adopt",
+      "entryWeeks": {
+        "from": "2026-W49",
+        "to": "2026-W51"
+      },
+      "cohort": "source"
+    }
+  }
+}

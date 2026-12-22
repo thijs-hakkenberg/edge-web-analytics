@@ -1,0 +1,32 @@
+{
+  "name": "edge-web-analytics",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web analytics for one site on Cloudflare: funnels without a visitor ID, answers for agents.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bdd": "pnpm bdd:steps && cucumber-js --tags \"not @pending\"",
+    "bdd:steps": "node scripts/check-steps.mjs",
+    "spec": "node \"${BLACKBOX_SPEC:-../claude-plugin-blackbox-spec}/dist/blackbox.mjs\" check . --base-ref origin/main",
+    "verify": "pnpm typecheck && pnpm test && pnpm bdd && pnpm spec"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.1",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cucumber/cucumber": "^13.3.0",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.176.1",
+    "yaml": "^2.9.1"
+  }
+}

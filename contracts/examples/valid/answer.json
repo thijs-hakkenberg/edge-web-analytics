@@ -1,0 +1,23 @@
+{
+  "schema": "answer",
+  "value": {
+    "metric": "installs",
+    "definition": "Downloads of a release archive by the install script.",
+    "definition_version": 1,
+    "period": {
+      "from": "2026-12-14",
+      "to": "2026-12-20",
+      "timezone": "UTC"
+    },
+    "fresh_as_of": "2026-12-20T23:58:10Z",
+    "complete": true,
+    "value": 3,
+    "confidence": "counted",
+    "warnings": [
+      "small_sample"
+    ],
+    "untrusted": {
+      "referrers": []
+    }
+  }
+}

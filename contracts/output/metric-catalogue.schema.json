@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/edge-web-analytics/metric-catalogue.schema.json",
+  "title": "Metric catalogue",
+  "description": "What list_metrics returns. The one place where metrics are defined.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "metrics"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "definition",
+          "definition_version",
+          "unit",
+          "breakdowns",
+          "owner"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "breakdowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "owner": {
+            "enum": [
+              "collection",
+              "funnel-measurement",
+              "adoption-signals"
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}
