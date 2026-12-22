@@ -1,28 +1,28 @@
 Feature: Page views
   Collection counts every page at the edge and joins it to what the script reports.
 
-  @R1 @P0 @slice-1 @pending
+  @R1 @P0 @slice-1
   Scenario: A crawler does not become a visitor
     Given a client that never runs JavaScript
     When it opens "/" 10 times
     Then the metric "page_views" is 10
     And the metric "unique_daily" is 0
 
-  @R8 @P0 @slice-1 @pending
+  @R8 @P0 @slice-1
   Scenario: Collection is down
     Given the site object is unavailable
     And a browser
     When it opens "/"
-    Then the page is the same as the origin's
+    Then the page is the origin's, with nothing but the engine's own additions
 
-  @R8 @P0 @slice-1 @pending
+  @R8 @P0 @slice-1
   Scenario: Collection is slow
     Given the site object takes 10 seconds to answer
     And a browser
     When it opens "/"
     Then the page arrives without waiting for collection
 
-  @R2 @P0 @slice-1 @pending
+  @R2 @P0 @slice-1
   Scenario: Personal data in a request is dropped
     Given a browser at the address "192.0.2.7"
     When it opens "/?utm_source=hn&email=ada@example.org"
@@ -30,7 +30,7 @@ Feature: Page views
     And nothing stored contains "ada@example.org"
     And a stored event has the path "/" and the source "hn"
 
-  @R1 @P0 @slice-2 @pending
+  @R1 @P0 @slice-2
   Scenario: The script confirms the page view the server counted
     Given a browser
     When it opens "/"
@@ -38,7 +38,7 @@ Feature: Page views
     And the metric "confirmed_page_views" is 1
     And the served and confirmed events share one page view ID
 
-  @R1 @P0 @slice-2 @pending
+  @R1 @P0 @slice-2
   Scenario: A cached page still has a token of its own
     Given the origin lets "/" be cached
     And a browser
@@ -46,7 +46,7 @@ Feature: Page views
     Then the two pages carry different tokens
     And the page tells browsers not to store it
 
-  @R1 @P0 @slice-2 @pending
+  @R1 @P0 @slice-2
   Scenario: A repeated report
     Given a browser
     When it opens "/"
@@ -54,7 +54,7 @@ Feature: Page views
     Then the metric "confirmed_page_views" is 1
     And the metric "unique_daily" is 1
 
-  @R1 @P0 @slice-2 @pending
+  @R1 @P0 @slice-2
   Scenario Outline: A report that can't be trusted is refused
     Given a browser
     When it sends a report with <fault>
@@ -69,13 +69,13 @@ Feature: Page views
       | an undeclared event  |
       | an undeclared field  |
 
-  @R1 @P0 @slice-2 @pending
+  @R1 @P0 @slice-2
   Scenario: A flood of reports is limited
     Given a browser
     When it sends more reports than one page view can need
     Then later reports are refused
 
-  @R1 @P0 @slice-2 @pending
+  @R1 @P0 @slice-2
   Scenario: Only an arrival starts a visit
     Given a browser
     When it opens "/" from "news.example.net"
@@ -83,7 +83,7 @@ Feature: Page views
     Then the metric "visits" is 1
     And the metric "confirmed_page_views" is 2
 
-  @R9 @P0 @slice-6 @pending
+  @R9 @P0 @slice-6
   Scenario: The engine reports on itself
     Given a browser
     When it opens "/"
@@ -91,7 +91,7 @@ Feature: Page views
     Then there are traces for "collection", "projection" and "query"
     And no trace contains the browser's address or cookie
 
-  @R1 @P0 @slice-7 @pending
+  @R1 @P0 @slice-7
   Scenario Outline: A page view that never reports is classified after 30 minutes
     Given <client>
     When it opens "/"

@@ -36,6 +36,8 @@ export type Asked = { ok: true; answer: Answer } | { ok: false; status: number; 
 
 export interface Engine {
   config: AnalyticsConfig;
+  /** Waits until the engine has done everything it does after answering. */
+  settle(): Promise<unknown>;
   setTime(iso: string): Promise<void>;
   passMinutes(minutes: number): Promise<void>;
   client(options: ClientOptions): Promise<Client>;
@@ -65,13 +67,4 @@ export interface Engine {
   storedText(): Promise<string>;
   spans(): Promise<{ name: string; attributes: string }[]>;
   metric(id: string, filter?: { by?: Record<string, string>; confidence?: Confidence; on?: string }): Promise<number | null>;
-}
-
-/** Stands in until the Workers exist. Any use fails with the name of what is missing. */
-export function engineUnderTest(): Engine {
-  return new Proxy({} as Engine, {
-    get: (_, member) => {
-      throw new Error(`Not built yet: engine.${String(member)}. Implement the driver in tests/acceptance/engine.ts.`);
-    },
-  });
 }

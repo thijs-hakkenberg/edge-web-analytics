@@ -47,10 +47,9 @@ Given("a configuration in which a funnel uses an undeclared event", function (th
   this.before = { ...rest, funnels: { ...funnels, adopt: { code: "a", version: 1, steps: [{ id: "visit", on: "page_confirmed" }, { id: "x", on: "custom", key: "undeclared_event" }] } } };
 });
 Given("an experiment that has reached half its planned sample", async function (this: Scenario) {
-  for (let n = 0; n < this.engine.config.experiment!.samplePerVariant; n++) {
-    await this.meet({ kind: "browser" });
-    await this.it.open("/");
-  }
+  // The browsers are independent, so they can come 25 at a time.
+  for (let left = this.engine.config.experiment!.samplePerVariant; left > 0; left -= 25)
+    await Promise.all(Array.from({ length: Math.min(25, left) }, async () => (await this.engine.client({ kind: "browser" })).open("/")));
 });
 
 Given("the code host reports {int} downloads of version {string}", function (this: Scenario, total: number, version: string) { return this.engine.externalTotal("code_host", total, { version }); });

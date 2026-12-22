@@ -26,8 +26,12 @@ Each decision has one record. A record is not rewritten when a decision changes;
 | [020](020-measure-weekly-retention-by-entry-week.md) | Measure weekly retention by entry week |
 | [021](021-run-one-declared-experiment-at-a-time.md) | Run one declared experiment at a time |
 | [022](022-tag-content-not-people.md) | Tag content, not people |
-| [023](023-emit-opentelemetry.md) | Emit OpenTelemetry for the engine itself |
+| [023](023-emit-opentelemetry.md) | Emit OpenTelemetry for the engine itself. Superseded by 031 |
 | [024](024-offer-fixed-views-through-a2ui.md) | Offer fixed views through A2UI |
 | [025](025-make-bounded-contexts-real-modules.md) | Make the bounded contexts real modules |
 | [026](026-specify-behaviour-first-and-build-test-first.md) | Specify behaviour first and build test first |
 | [027](027-keep-deployments-out-of-the-core.md) | Keep every deployment out of the core |
+| [028](028-ship-as-an-npm-package-with-injected-adapters.md) | Ship the engine as an npm package and inject what differs |
+| [029](029-remember-an-opt-out-with-a-cookie-that-is-the-same-for-everyone.md) | Remember an opt-out with a cookie that is the same for everyone |
+| [030](030-learn-of-clicks-and-pledges-from-the-passing-response.md) | Learn of clicks and pledges from responses that pass through |
+| [031](031-trace-through-the-platform-and-export-no-metrics.md) | Trace through the platform and export no metrics |

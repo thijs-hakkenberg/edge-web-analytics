@@ -1,0 +1,16 @@
+{
+  "name": "edge-web-analytics-demo",
+  "main": "worker.ts",
+  "compatibility_date": "2026-08-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "SITE", "class_name": "SiteObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SiteObject"] }],
+  "r2_buckets": [{ "binding": "EVENTS", "bucket_name": "example-events" }],
+  "observability": { "traces": { "enabled": true } },
+  // For the demo only. In a deployment these are secrets: wrangler secret put TOKEN_KEY
+  "vars": {
+    "TOKEN_KEY": "demo-only-token-key-0123456789abcdef",
+    "EVENT_KEY": "demo-only-event-key-0123456789abcdef",
+    "AGENT_KEY": "demo-only-agent-key-0123456789abcdef"
+  }
+}

@@ -11,7 +11,9 @@ const steps = async (s: Scenario, funnel: string, step: string, entryWeek?: stri
     .filter((c) => c.funnel === funnel && c.step === step && c.dimension === dimension && (!entryWeek || c.entryWeek === entryWeek) && (!value || c.value === value))
     .reduce((sum, c) => sum + c.total, 0);
 const row = (s: Scenario, value: string) => {
-  const found = s.answer.rows?.find((r) => Object.values(r.dimensions).includes(value));
+  // Text from visitors appears only under "untrusted"; rows point to it (ADR 019).
+  const shown = (text: string) => { const [, list, index] = /^untrusted\.(hosts|paths)\[(\d+)\]$/.exec(text) ?? []; return list ? s.answer.untrusted[list as "hosts" | "paths"]![Number(index)] : text; };
+  const found = s.answer.rows?.find((r) => Object.values(r.dimensions).some((text) => shown(text) === value));
   assert.ok(found, `no row for ${value}`);
   return found;
 };
@@ -23,10 +25,13 @@ Then("the metric {string} with confidence {string} is {int}", async function (th
 Then("the metric {string} for {string} {string} is {int}", async function (this: Scenario, id: string, dimension: string, value: string, expected: number) { assert.equal(await this.engine.metric(id, { by: { [dimension]: value } }), expected); });
 
 // Pages, reports and the cookie
-Then("the page is the same as the origin's", async function (this: Scenario) {
+Then("the page is the origin's, with nothing but the engine's own additions", async function (this: Scenario) {
   const page = this.it.pages().at(-1)!;
   assert.equal(page.status, 200);
-  assert.equal(page.body, await this.engine.originPage("/"));
+  const original = await this.engine.originPage("/"), withoutAdditions = page.body
+    .replace(/<meta name="page-view"[^>]*><link rel="stylesheet" media="print"[^>]*><script src="\/_a\/script\.js" async><\/script>/, "").replace(` data-ewa-variant="${page.variant}"`, "");
+  // Of the experiment's two versions, the page keeps the one it shows.
+  assert.equal(withoutAdditions, original.replace(new RegExp(`<p data-ewa-only="[^${page.variant}]">[^<]*</p>`), ""));
 });
 Then("the page arrives without waiting for collection", function (this: Scenario) { assert.ok(this.it.pages().at(-1)!.millisecondsWaited < 1000); });
 Then("the two pages carry different tokens", function (this: Scenario) {
@@ -198,9 +203,9 @@ Then("only the data differs", function (this: Scenario) {
 });
 
 // Telemetry
-Then("there are traces for {string}, {string} and {string}", async function (this: Scenario, ...names: string[]) {
+Then("there are traces for {string}, {string} and {string}", async function (this: Scenario, first: string, second: string, third: string) {
   const spans = (await this.engine.spans()).map((span) => span.name);
-  for (const name of names.filter((n) => typeof n === "string")) assert.ok(spans.some((span) => span.startsWith(name)), name);
+  for (const name of [first, second, third]) assert.ok(spans.some((span) => span.startsWith(name)), name);
 });
 Then("no trace contains the browser's address or cookie", async function (this: Scenario) {
   const cookie = await this.it.cookie();

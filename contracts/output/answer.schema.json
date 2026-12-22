@@ -90,7 +90,8 @@
             "type": "object",
             "additionalProperties": {
               "type": "string"
-            }
+            },
+            "description": "Text from visitors is not repeated here. The value then points to it, for example untrusted.hosts[0]."
           },
           "value": {
             "description": "Null when suppressed.",
@@ -102,6 +103,29 @@
           "linked": {
             "description": "False when this row is compared with the previous one by totals only.",
             "type": "boolean"
+          },
+          "of": {
+            "description": "What the rate is a share of.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "rate": {
+            "description": "value divided by of. A ratio of totals when linked is false.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "interval": {
+            "description": "95% Wilson interval of the rate.",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
           }
         }
       }

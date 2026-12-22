@@ -7,7 +7,7 @@ metadata:
   description: Web analytics for one site on Cloudflare. Funnels without a visitor ID, answers for agents.
   repository: thijs-hakkenberg/edge-web-analytics
   owner: Thijs Hakkenberg
-  lifecycle: proposed
+  lifecycle: building
 class: node-service
 contexts:
   - id: collection
@@ -37,13 +37,19 @@ pillars:
     testBinding:
       unit: vitest
       e2e: cucumber-js
-      note: Scenarios tagged @pending are specified and bound to steps, but not built.
+      note: Only the scenarios tagged @later are still @pending.
   contexts: contexts/
   contracts:
     input: contracts/input/
     output: contracts/output/
     interfaceDefinition: contracts/README.md
 interfaces:
+  - kind: library
+    name: createAnalytics({ config, adapters }), from the npm package edge-web-analytics
+    schema: contracts/input/analytics-config.schema.json
+    version: 0.1.0
+    deprecationPolicy: semantic versioning; before 1.0 a minor version may break
+    sla: none, it runs in the deployment's own account
   - kind: rest
     name: POST <base>/report
     schema: contracts/input/script-report.schema.json

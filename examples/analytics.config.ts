@@ -47,7 +47,7 @@ export default {
     script: "/install.sh",
     downloads: "/dl",
     releaseBase: "https://downloads.example.org/releases",
-    countedFiles: "\\.tar\\.gz$",
+    countedFiles: "-(?<platform>(?:linux|darwin)-[a-z0-9_]+)\\.tar\\.gz$",
     scriptTarget: "https://downloads.example.org/releases/latest/install.sh",
   },
   widget: { path: "/widget.svg", marker: "/.well-known/example-project" },

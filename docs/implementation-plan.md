@@ -2,6 +2,24 @@
 
 For whoever builds the engine. The scenarios say what is done; this says in what order and why.
 
+## What is left
+
+Slices 1 to 10 are built, and their scenarios pass in Cloudflare's local runtime. These exit checks need a real site, a person or a release, and are open:
+
+| Slice | Open |
+|---|---|
+| 1 | Added response time on Cloudflare. The 5 ms target is unmeasured |
+| 5 | A real install script against a local Collector, up and down |
+| 6 | A real agent's question, to see whether it repeats the warnings. The official MCP client works |
+| 7 | Two weeks beside a baseline, then measured targets instead of provisional ones |
+| 8 | An independent security review of the marker check |
+| 9 | Basin. Its adapter is tested against a stand-in, never the service |
+| 10 | Publishing, and a deployment by someone new to the project |
+
+Views of the widget are not counted, only the hosts that show it: hourly deduplication hides the number. R14 and R15 wait, as below.
+
+## The slices
+
 Each slice cuts through every layer it needs and ends with something that works. Work through its scenarios one at a time, as [CLAUDE.md](../CLAUDE.md) describes. A slice is finished when none of its scenarios is `@pending`, its exit check holds and the canvases of the contexts it touched are still true.
 
 To see what a slice contains: `grep -rA1 "@slice-3 " features`.
@@ -22,9 +40,9 @@ To see what a slice contains: `grep -rA1 "@slice-3 " features`.
 
 Slices 1 to 5 come first because they test the riskiest ideas: the token, the cookie's rules and the boundary with the terminal. The first useful release is after slice 6, and nobody should rely on its numbers before slice 7.
 
-## The driver comes first
+## The driver
 
-Scenarios use the engine through the `Engine` interface in `tests/acceptance/engine.ts`. Today every call fails with "Not built yet". Implement it as you go: start the Workers with Wrangler's test API, send real HTTP and MCP requests, and control the clock through a test-only setting that production refuses. Only `events`, `storedText`, `spans` and `counts` may look inside. When a member is missing, add only what the scenario at hand needs.
+Scenarios use the engine through the `Engine` interface in `tests/acceptance/engine.ts`. `driver.ts` implements it with Wrangler's test harness and real HTTP and MCP requests. The Worker it starts, `tests/simulation/worker.ts`, calls `createAnalytics` as a deployment does and injects a clock, an origin and other services. The package has no test-only setting. Only `events`, `storedText`, `spans` and `counts` look inside. When a member is missing, add only what the scenario at hand needs.
 
 ## Slice 1 · Walking skeleton
 
@@ -60,7 +78,7 @@ The cookie and its rules.
 - **First failing test:** given yesterday's cookie, the next page view is new today and not new this week.
 - **Build:** a pure function from cookie, page view and date to flags, steps and the next cookie. Parsing that refuses anything outside the pattern. Refusal through Global Privacy Control and opt-out.
 - **Exit check:** a property test over random visit histories: weekly uniques never exceed the sum of daily uniques, and no step counts twice.
-- **Watch for:** the visitor can edit this value. Decide how an opt-out is remembered (Visitor State, OQ-1) before building it.
+- **Watch for:** the visitor can edit this value. An opt-out is remembered as ADR 029 says.
 
 ## Slice 4 · Adopt funnel in the browser
 
@@ -85,7 +103,7 @@ The cookie and its rules.
 ## Slice 6 · Answers
 
 - **Contexts:** Reporting, and all others for traces
-- **Decisions:** ADR 003, ADR 011, ADR 019, ADR 023
+- **Decisions:** ADR 003, ADR 011, ADR 019, ADR 031
 - **Contracts:** `tool-request`, `answer`, `metric-catalogue`
 - **First failing test:** a metric that isn't in the catalogue is refused with the list of those that are.
 - **Build:** the catalogue from `metric-catalogue.json`, one query function behind MCP and HTTP, the envelope, tokens, the query log, OpenTelemetry.
@@ -119,11 +137,11 @@ Five independent parts. Start with the archive, because the 90-day limit makes i
 - **Decisions:** ADR 008, ADR 020, ADR 021, ADR 022, ADR 024
 - **First failing test:** projecting a list of events twice gives the same counts as projecting it once.
 - **Build:** export to Basin and rebuild, `returned`, experiment variants in the token, content tags as breakdowns, three A2UI templates.
-- **Exit check:** counts rebuilt from the archive equal the originals exactly. Choose the measure of uncertainty (Funnel Measurement, OQ-1) before the first experiment.
+- **Exit check:** counts rebuilt from the archive equal the originals exactly.
 
 ## Slice 10 · Release for others
 
-- **Decisions:** ADR 027
+- **Decisions:** ADR 027, ADR 028
 - **Build:** a demo site for the Example Project, a security policy, a changelog and versioned releases.
 - **Exit check:** someone who hasn't seen the project deploys it with only the [guide](implementation-guide.md). Where they get stuck, fix the guide.
 

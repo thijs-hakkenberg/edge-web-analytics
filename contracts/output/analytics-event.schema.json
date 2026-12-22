@@ -139,12 +139,12 @@
         "dimension": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 100
         },
         "value": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 60
+          "maxLength": 100
         },
         "entryWeek": {
           "type": "string",

@@ -3,7 +3,6 @@
   "value": {
     "token": "t.s",
     "type": "confirmed",
-    "sequence": 0,
-    "referrerHost": "news.example.org"
+    "sequence": 0
   }
 }

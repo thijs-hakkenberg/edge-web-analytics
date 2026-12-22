@@ -1,8 +1,9 @@
-import { setWorldConstructor, World } from "@cucumber/cucumber";
-import { type Asked, type Client, type ClientOptions, type Engine, engineUnderTest, type WidgetSite } from "./engine.ts";
+import { After, setDefaultTimeout, setWorldConstructor, World } from "@cucumber/cucumber";
+import { RunningEngine } from "./driver.ts";
+import type { Asked, Client, ClientOptions, Engine, WidgetSite } from "./engine.ts";
 
 export class Scenario extends World {
-  engine: Engine = engineUnderTest();
+  engine: Engine = new RunningEngine();
   clients: Client[] = [];
   site?: WidgetSite;
   asked: Asked[] = [];
@@ -26,3 +27,6 @@ export class Scenario extends World {
   at(date: string) { return this.engine.setTime(`${date}T10:15:00Z`); }
 }
 setWorldConstructor(Scenario);
+setDefaultTimeout(30_000);
+// Nothing a scenario started may run on into the next one.
+After(async function (this: Scenario) { await this.engine.settle(); });

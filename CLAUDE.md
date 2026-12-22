@@ -19,7 +19,10 @@ Never put `@pending` back on a scenario that passed, or loosen a contract or tes
 
 - Five contexts: `collection`, `visitor-state`, `funnel-measurement`, `adoption-signals`, `reporting`. Each is a folder in `src/` with one canvas.
 - A context imports another only through its `index.ts`, and only downstream along `contexts/context-map.d2`. `tests/unit/architecture.test.ts` enforces it.
-- `src/configuration.ts` and the Workers compose contexts. No context imports them.
+- `src/configuration.ts`, the storage object and the Workers compose contexts. No context imports them.
+- `src/kernel/` holds helpers without meaning of their own. Every context may import it, and it imports nothing (ADR 028).
+- `src/**/generated/` comes from `contracts/` and `page-script.js`. Run `pnpm generate` after changing either, and never edit it by hand.
+- The package has no runtime dependencies. What differs per site is an adapter, with a default, in `src/adapters.ts`.
 - A change to an `index.ts` needs a change to the canvas. Make it a true one: read the canvas and correct what no longer holds.
 
 ## Rules that are easy to break
@@ -39,4 +42,7 @@ Never put `@pending` back on a scenario that passed, or loosen a contract or tes
 | `pnpm test` | Unit, contract and boundary tests, and storage in the Workers runtime |
 | `pnpm bdd` | Fails on an unbound step, then runs the scenarios that aren't pending |
 | `pnpm bdd:steps` | Checks that every step has one definition, and counts the pending scenarios |
+| `pnpm generate` | Compiles contracts, the page script and the tables into `src/` |
+| `pnpm test:package` | Packs the package, installs it in an empty project and uses it there |
+| `pnpm demo` | The Example Project's site on this machine |
 | `pnpm spec` | The specification gate. Needs [blackbox-spec](https://github.com/thijs-hakkenberg/claude-plugin-blackbox-spec) beside this folder, or its path in `BLACKBOX_SPEC` |

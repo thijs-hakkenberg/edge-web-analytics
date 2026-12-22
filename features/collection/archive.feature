@@ -1,12 +1,12 @@
 Feature: Archive and rebuild
 
-  @R12 @P1 @slice-9 @pending
+  @R12 @P1 @slice-9
   Scenario: Every count can be rebuilt from the archive
     Given a week of recorded traffic
     When the events are archived and every count is rebuilt from the archive
     Then the rebuilt counts equal the originals
 
-  @R12 @P1 @slice-9 @pending
+  @R12 @P1 @slice-9
   Scenario: The archive keeps attributes apart
     Given a browser that first visited from "hn" on "2026-12-14"
     When it reports "copy_install"

@@ -136,7 +136,7 @@
             "cohort": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 60
+              "maxLength": 100
             }
           }
         }
@@ -288,7 +288,7 @@
             "cohort": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 60
+              "maxLength": 100
             }
           }
         }

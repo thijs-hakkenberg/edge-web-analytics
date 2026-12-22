@@ -27,6 +27,7 @@ Let a browser carry its own progress, so that the engine can tell a new visitor 
 |---|---|---|---|
 | Visitor's browser | conformist (HTTP) | document | the `vs` cookie, a Global Privacy Control signal |
 | Visitor | customer / supplier | command | opt out |
+| Collector | customer / supplier | command | advance the state by one signal: a page view, a declared event, a pledge or a click |
 | Configuration | conformist | document | ordered steps, flags, landing groups and cohorts |
 
 ## 6 · Outbound Communication
@@ -35,8 +36,8 @@ Let a browser carry its own progress, so that the engine can tell a new visitor 
 |---|---|---|---|
 | Collection | customer / supplier | query result | flags for new day, week and month |
 | Funnel Measurement | customer / supplier | query result | steps reached for the first time, cohort attributes one by one, return after N weeks |
-| Adoption Signals | customer / supplier | query result | whether this is the browser's first fundraiser click |
-| Visitor's browser | published language | document | the next `vs` cookie (`visitor-state`) |
+| Adoption Signals | customer / supplier | query result | whether the browser refuses to be measured |
+| Visitor's browser | published language | document | the next `vs` cookie (`visitor-state`), or `vs_off` after an opt-out |
 
 ## 7 · Ubiquitous Language
 
@@ -56,6 +57,8 @@ Let a browser carry its own progress, so that the engine can tell a new visitor 
 - **BD-3**: A refusal means no cookie and no flags (ADR 017).
 - **BD-4**: Progress and cohort reset after the window. The last-seen date doesn't.
 - **BD-5**: Attributes leave one at a time (ADR 013).
+- **BD-7**: An opt-out is remembered in a cookie that is the same for everyone (ADR 029).
+- **BD-8**: Pledges and clicks may update a cookie that exists, never create one (ADR 030).
 - **BD-6**: A cookie that can't be read is treated as absent.
 
 ## 9 · Assumptions
@@ -72,5 +75,4 @@ Let a browser carry its own progress, so that the engine can tell a new visitor 
 
 ## 11 · Open Questions
 
-- **OQ-1**: How are opt-outs remembered without a cookie that itself needs a legal basis?
 - **OQ-2**: Do visitors from other EU countries need different handling?

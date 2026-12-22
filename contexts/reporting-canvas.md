@@ -36,7 +36,7 @@ Answer an agent's question with a number it can repeat safely: defined, dated, a
 | Collaborator | Relationship | Message type | Message |
 |---|---|---|---|
 | Agents | published language | document | `answer`, `metric-catalogue` |
-| Views | published language | document | A2UI templates with data |
+| Views | published language | document | three A2UI layouts, and the data for them |
 
 ## 7 · Ubiquitous Language
 
@@ -45,8 +45,9 @@ Answer an agent's question with a number it can repeat safely: defined, dated, a
 - **Envelope**: what surrounds every value: definition, period, freshness, completeness, confidence and warnings
 - **Complete**: the period is over and its page views are classified
 - **Untrusted**: text that visitors control
-- **Suppressed**: hidden because fewer than five events stand behind it
-- **Data health**: freshness, share confirmed, and gaps against the baseline
+- **For publication**: a token's scope whose answers hide small groups
+- **Suppressed**: hidden because fewer than five events stand behind it, or because it would give such a row away
+- **Data health**: freshness, share confirmed, known losses and page views awaiting judgement
 
 ## 8 · Business Decisions
 
@@ -54,8 +55,10 @@ Answer an agent's question with a number it can repeat safely: defined, dated, a
 - **BD-2**: No answer leaves without its envelope (ADR 019).
 - **BD-3**: No tool writes, and none accepts a query language (ADR 011).
 - **BD-4**: Across steps that aren't linked, a ratio is marked as one of totals.
-- **BD-5**: Public reports hide breakdowns with fewer than five events.
-- **BD-6**: Access uses short-lived tokens per agent, and every query is logged.
+- **BD-5**: Tokens for publication hide breakdowns with fewer than five events. Other agents see them, with a warning below 30.
+- **BD-6**: Access uses a token per agent, issued by a maintainer on the command line for 31 days at most. Every query is logged. A deployment may bring its own check.
+- **BD-7**: A row names visitor text by its place under `untrusted`, never by repeating it.
+- **BD-8**: Amounts in different currencies are never added.
 
 ## 9 · Assumptions
 
@@ -70,6 +73,4 @@ Answer an agent's question with a number it can repeat safely: defined, dated, a
 
 ## 11 · Open Questions
 
-- **OQ-1**: Who issues agents' tokens, and how long do they live?
 - **OQ-2**: Which clients can show A2UI views today?
-- **OQ-3**: Should authorised agents see breakdowns below five events, with a warning?

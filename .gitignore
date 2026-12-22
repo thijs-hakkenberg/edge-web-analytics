@@ -6,3 +6,5 @@ coverage/
 
 # Notes for one deployment stay on the machine they are for (ADR 027).
 /docs/local/
+dist/
+*.tgz

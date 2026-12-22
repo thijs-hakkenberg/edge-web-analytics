@@ -15,7 +15,7 @@
       "description": "The signed page view token from the page's meta element.",
       "type": "string",
       "minLength": 1,
-      "maxLength": 512
+      "maxLength": 1200
     },
     "type": {
       "enum": [
@@ -48,14 +48,10 @@
       "maxLength": 512
     },
     "sequence": {
-      "description": "Counts the reports of one page view, so that a repeat has the same event ID.",
+      "description": "Counts the reports of one page view, so that a repeat has the same event ID. Its maximum is all that one page view can need.",
       "type": "integer",
-      "minimum": 0
-    },
-    "referrerHost": {
-      "description": "Host name only.",
-      "type": "string",
-      "maxLength": 253
+      "minimum": 0,
+      "maximum": 50
     },
     "visibleSeconds": {
       "type": "integer",

@@ -27,6 +27,7 @@ Turn what happens on the site into facts that can be trusted to a stated degree.
 |---|---|---|---|
 | Visitor's browser | conformist (HTTP) | query | request a page |
 | Page script | published language | command | report a view, a declared event or leaving (`script-report`) |
+| Visitor's browser | conformist (HTTP) | query | request the stylesheet probe |
 | Visitor State | customer / supplier | query result | new-visitor flags and steps reached |
 
 ## 6 · Outbound Communication
@@ -35,8 +36,9 @@ Turn what happens on the site into facts that can be trusted to a stated degree.
 |---|---|---|---|
 | Funnel Measurement | published language | event | accepted events (`analytics-event`) |
 | Adoption Signals | published language | event | accepted events, such as an install script request |
-| Reporting | customer / supplier | query result | page counts, freshness and gaps |
-| Archive | published language | event | accepted events older than 90 days, or in batches |
+| Reporting | customer / supplier | query result | page counts, referrers, freshness, share confirmed and lost events |
+| Funnel Measurement, Adoption Signals | customer / supplier | command | add to the hourly counts (`addToRollup`) |
+| Archive | published language | event | every accepted event, in hourly batches; read back for a rebuild |
 
 ## 7 · Ubiquitous Language
 
@@ -47,6 +49,9 @@ Turn what happens on the site into facts that can be trusted to a stated degree.
 - **Confidence class**: confirmed, likely human, bot or agent, or unknown
 - **Accepted event**: an immutable fact with an ID that counts once
 - **Visit**: a confirmed page view that arrives from another site or with no referrer
+- **Within**: a navigation inside a page that was already served
+- **Split event**: one of several events made from one report, stored so that they can't be joined again
+- **Gap**: a period in which events were known to be lost
 - **Stylesheet probe**: a small file whose request shows that a real browser rendered the page
 
 ## 8 · Business Decisions
@@ -57,6 +62,8 @@ Turn what happens on the site into facts that can be trusted to a stated degree.
 - **BD-4**: Address, user agent and query string never reach storage (ADR 017).
 - **BD-5**: Confidence classes are never merged (ADR 016). Silent page views are classified after 30 minutes.
 - **BD-6**: Only declared event keys and fields are accepted.
+- **BD-7**: A page view confirms within 25 minutes and may report for 24 hours, at most 50 times.
+- **BD-8**: Events leave storage after 90 days, and only once archived if there is an archive (ADR 008).
 
 ## 9 · Assumptions
 
@@ -74,5 +81,4 @@ Turn what happens on the site into facts that can be trusted to a stated degree.
 ## 11 · Open Questions
 
 - **OQ-1**: The storage transaction updates counts owned by other contexts. Is that coupling acceptable, or should counts follow asynchronously?
-- **OQ-2**: How long may a token live? A tab can stay open for days.
 - **OQ-3**: How long are archived events kept?

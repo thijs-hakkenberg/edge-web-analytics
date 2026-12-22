@@ -38,7 +38,7 @@
       }
     },
     "sources": {
-      "description": "Source codes. Anything else is counted as other, and no source as direct.",
+      "description": "Source codes, as utm_source sends them. Any other code, or a referring site without one, is counted as other. Neither is direct.",
       "type": "array",
       "items": {
         "type": "string",
@@ -374,7 +374,7 @@
           "pattern": "^https://"
         },
         "countedFiles": {
-          "description": "Regular expression for the files that count as an install.",
+          "description": "Regular expression for the files that count as an install. A group named platform gives the platform.",
           "type": "string",
           "minLength": 1
         },

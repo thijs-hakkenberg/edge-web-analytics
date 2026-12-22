@@ -1,6 +1,6 @@
 # 023 · Emit OpenTelemetry for the engine itself
 
-**Status:** Accepted, 22 December 2026
+**Status:** Superseded by ADR 031, 22 December 2026
 
 ## Context
 

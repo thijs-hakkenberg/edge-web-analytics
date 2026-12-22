@@ -11,10 +11,22 @@
         "path",
         "country",
         "device",
-        "content",
+        "topic",
+        "intent",
+        "audience",
         "confidence"
       ],
-      "owner": "collection"
+      "owner": "collection",
+      "combinations": [
+        [
+          "path",
+          "country"
+        ],
+        [
+          "path",
+          "device"
+        ]
+      ]
     },
     {
       "id": "confirmed_page_views",
@@ -26,10 +38,26 @@
         "path",
         "country",
         "device",
-        "content",
+        "topic",
+        "intent",
+        "audience",
         "source"
       ],
-      "owner": "collection"
+      "owner": "collection",
+      "combinations": [
+        [
+          "path",
+          "source"
+        ],
+        [
+          "path",
+          "country"
+        ],
+        [
+          "path",
+          "device"
+        ]
+      ]
     },
     {
       "id": "visits",
@@ -42,9 +70,25 @@
         "path",
         "country",
         "device",
-        "content"
+        "topic",
+        "intent",
+        "audience"
       ],
-      "owner": "collection"
+      "owner": "collection",
+      "combinations": [
+        [
+          "source",
+          "path"
+        ],
+        [
+          "source",
+          "country"
+        ],
+        [
+          "source",
+          "device"
+        ]
+      ]
     },
     {
       "id": "unique_daily",
@@ -95,7 +139,8 @@
         "step",
         "cohort"
       ],
-      "owner": "funnel-measurement"
+      "owner": "funnel-measurement",
+      "tool": "get_funnel"
     },
     {
       "id": "conversion_rate",
@@ -107,19 +152,21 @@
         "step",
         "cohort"
       ],
-      "owner": "funnel-measurement"
+      "owner": "funnel-measurement",
+      "tool": "get_funnel"
     },
     {
       "id": "retention",
       "name": "Weekly retention",
       "definition": "Browsers seen again a number of weeks after entry, divided by their entry cohort, for up to 13 weeks.",
       "definition_version": 1,
-      "unit": "ratio",
+      "unit": "browsers, with a rate",
       "breakdowns": [
         "weeks_since",
         "cohort"
       ],
-      "owner": "funnel-measurement"
+      "owner": "funnel-measurement",
+      "tool": "get_retention"
     },
     {
       "id": "installs",
@@ -155,18 +202,8 @@
       "breakdowns": [
         "verification"
       ],
-      "owner": "adoption-signals"
-    },
-    {
-      "id": "widget_views",
-      "name": "Widget views",
-      "definition": "Estimated from a sample.",
-      "definition_version": 1,
-      "unit": "views",
-      "breakdowns": [
-        "host"
-      ],
-      "owner": "adoption-signals"
+      "owner": "adoption-signals",
+      "tool": "list_live_hosts"
     },
     {
       "id": "pledges",
@@ -176,6 +213,17 @@
       "unit": "pledges",
       "breakdowns": [
         "source"
+      ],
+      "owner": "adoption-signals"
+    },
+    {
+      "id": "pledged_amount",
+      "name": "Pledged amount",
+      "definition": "The sum of stored pledges, per currency. Currencies are never added up.",
+      "definition_version": 1,
+      "unit": "minor currency units",
+      "breakdowns": [
+        "currency"
       ],
       "owner": "adoption-signals"
     },
@@ -200,6 +248,28 @@
         "service"
       ],
       "owner": "adoption-signals"
+    },
+    {
+      "id": "experiment_conversion",
+      "name": "Experiment conversion",
+      "definition": "Browsers that reached the goal step after exposure, divided by exposed browsers, per variant, with a 95% Wilson interval.",
+      "definition_version": 1,
+      "unit": "browsers, with a rate",
+      "breakdowns": [
+        "variant"
+      ],
+      "owner": "funnel-measurement",
+      "tool": "get_experiment"
+    },
+    {
+      "id": "data_health",
+      "name": "Data health",
+      "definition": "Share of page views in the last seven days whose script reported back, with events known to be lost and page views awaiting judgement.",
+      "definition_version": 1,
+      "unit": "share",
+      "breakdowns": [],
+      "owner": "collection",
+      "tool": "get_data_health"
     }
   ]
 }
