@@ -1,0 +1,91 @@
+{
+  "name": "edge-web-analytics",
+  "version": "0.1.0",
+  "description": "Web analytics for one site on Cloudflare: funnels without a visitor ID, answers for agents.",
+  "keywords": [
+    "analytics",
+    "cloudflare-workers",
+    "durable-objects",
+    "privacy",
+    "mcp",
+    "a2ui"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thijs-hakkenberg/edge-web-analytics.git"
+  },
+  "bugs": "https://github.com/thijs-hakkenberg/edge-web-analytics/issues",
+  "homepage": "https://github.com/thijs-hakkenberg/edge-web-analytics#readme",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "!contracts/examples",
+    "docs/implementation-guide.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "bin": {
+    "edge-web-analytics": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/configuration.d.ts",
+      "default": "./dist/configuration.js"
+    },
+    "./adapters": {
+      "types": "./dist/adapters/index.d.ts",
+      "default": "./dist/adapters/index.js"
+    },
+    "./contracts/*": "./contracts/*"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "demo": "wrangler dev -c examples/demo/wrangler.jsonc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:package": "node scripts/check-package.mjs",
+    "bdd": "pnpm bdd:steps && cucumber-js --tags \"not @pending\"",
+    "bdd:steps": "node scripts/check-steps.mjs",
+    "spec": "node \"${BLACKBOX_SPEC:-../claude-plugin-blackbox-spec}/dist/blackbox.mjs\" check . --base-ref origin/main",
+    "verify": "pnpm typecheck && pnpm test && pnpm bdd && pnpm test:package && pnpm spec",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "@cloudflare/workers-types": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/workers-types": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.1",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cucumber/cucumber": "^13.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.176.1",
+    "yaml": "^2.9.1"
+  }
+}

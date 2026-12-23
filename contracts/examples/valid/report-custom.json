@@ -1,0 +1,9 @@
+{
+  "schema": "script-report",
+  "value": {
+    "token": "t.s",
+    "type": "custom",
+    "key": "copy_install",
+    "sequence": 1
+  }
+}

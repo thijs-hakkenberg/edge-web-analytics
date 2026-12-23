@@ -1,0 +1,8 @@
+{
+  "schema": "script-report",
+  "value": {
+    "token": "t.s",
+    "type": "custom",
+    "sequence": 0
+  }
+}

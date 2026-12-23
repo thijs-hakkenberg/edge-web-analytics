@@ -1,0 +1,49 @@
+# Context map of edge-web-analytics.
+#
+# An edge between two owned contexts points downstream. The downstream context
+# may import the upstream one's index.ts, and nothing else (ADR 025). A test
+# reads these edges, so an import that has no edge fails.
+#
+# Not drawn: src/kernel, helpers for calendar, paths, signing and SQL that every
+# context may import and that imports nothing (ADR 028). The Workers and the
+# storage object in src/ compose the contexts; no context imports them.
+direction: right
+
+browser: "Page script\n(browser)"
+terminal: "Install script\n(terminal)"
+website: "Widget\n(another website)"
+services: "Code host and fundraiser"
+agents: "Agents and views"
+
+collection: "Collection" {
+  style.bold: true
+}
+visitor-state: "Visitor State" {
+  style.bold: true
+}
+funnel-measurement: "Funnel Measurement" {
+  style.bold: true
+}
+adoption-signals: "Adoption Signals" {
+  style.bold: true
+}
+reporting: "Reporting" {
+  style.bold: true
+}
+
+browser -> collection: "script report\npublished language"
+terminal -> adoption-signals: "script and release requests\nanticorruption layer"
+website -> adoption-signals: "widget request\nanticorruption layer"
+services -> adoption-signals: "daily totals\nanticorruption layer"
+
+visitor-state -> collection: "new-visitor flags, steps reached\ncustomer / supplier"
+visitor-state -> funnel-measurement: "steps reached, cohort attributes\ncustomer / supplier"
+visitor-state -> adoption-signals: "refusal\ncustomer / supplier"
+collection -> adoption-signals: "accepted events\npublished language"
+collection -> funnel-measurement: "accepted events\npublished language"
+adoption-signals -> funnel-measurement: "install, host and fundraiser events\npublished language"
+collection -> reporting: "page counts, data health\ncustomer / supplier"
+funnel-measurement -> reporting: "funnel, retention and experiment counts\ncustomer / supplier"
+adoption-signals -> reporting: "installs, hosts, pledges, totals\ncustomer / supplier"
+
+reporting -> agents: "answers in one envelope\nopen host service"

@@ -1,0 +1,92 @@
+apiVersion: blackbox-spec/v1
+kind: BoxSpec
+specStandard: v1
+metadata:
+  name: edge-web-analytics
+  displayName: Edge Web Analytics
+  description: Web analytics for one site on Cloudflare. Funnels without a visitor ID, answers for agents.
+  repository: thijs-hakkenberg/edge-web-analytics
+  owner: Thijs Hakkenberg
+  lifecycle: building
+class: node-service
+contexts:
+  - id: collection
+    name: Collection
+    canvas: contexts/collection-canvas.md
+    publicApi: [src/collection/index.ts]
+  - id: visitor-state
+    name: Visitor State
+    canvas: contexts/visitor-state-canvas.md
+    publicApi: [src/visitor-state/index.ts]
+  - id: funnel-measurement
+    name: Funnel Measurement
+    canvas: contexts/funnel-measurement-canvas.md
+    publicApi: [src/funnel-measurement/index.ts]
+  - id: adoption-signals
+    name: Adoption Signals
+    canvas: contexts/adoption-signals-canvas.md
+    publicApi: [src/adoption-signals/index.ts]
+  - id: reporting
+    name: Reporting
+    canvas: contexts/reporting-canvas.md
+    publicApi: [src/reporting/index.ts]
+pillars:
+  adr: adr/
+  features:
+    path: features/
+    testBinding:
+      unit: vitest
+      e2e: cucumber-js
+      note: Only the scenarios tagged @later are still @pending.
+  contexts: contexts/
+  contracts:
+    input: contracts/input/
+    output: contracts/output/
+    interfaceDefinition: contracts/README.md
+interfaces:
+  - kind: library
+    name: createAnalytics({ config, adapters }), from the npm package edge-web-analytics
+    schema: contracts/input/analytics-config.schema.json
+    version: 0.1.0
+    deprecationPolicy: semantic versioning; before 1.0 a minor version may break
+    sla: none, it runs in the deployment's own account
+  - kind: rest
+    name: POST <base>/report
+    schema: contracts/input/script-report.schema.json
+    version: 0.1.0
+    deprecationPolicy: script and Collector ship together; an open page may still send the previous version for one token lifetime
+    sla: provisional, visible in queries within 5 s
+  - kind: mcp-tool
+    name: the eight tools of tool-request
+    schema: contracts/input/tool-request.schema.json
+    version: 0.1.0
+    deprecationPolicy: one minor release of notice before a tool or argument is removed
+    sla: provisional, p95 500 ms or less for a 90-day report
+  - kind: rest
+    name: POST /api/v1/<tool>
+    schema: contracts/output/answer.schema.json
+    version: 0.1.0
+    deprecationPolicy: one minor release of notice before a field is removed
+    sla: provisional, p95 500 ms or less for a 90-day report
+  - kind: event
+    name: archived analytics event
+    schema: contracts/output/analytics-event.schema.json
+    version: 0.1.0
+    deprecationPolicy: archived events stay readable; a new shape gets a new schema number
+storage:
+  slice: site-object
+  engine: durable-object-sqlite
+  sharedWithOtherContexts: false
+  retention: 90 days of events, then the archive; its own period is undecided
+verification:
+  headline:
+    - metric: added response time
+      target: provisional, p95 5 ms or less
+    - metric: script size
+      target: provisional, 1.5 KB or less compressed
+    - metric: rebuild
+      definition: counts projected again from the archive
+      target: equal to the originals
+telemetry:
+  otel: true
+  serviceName: edge-web-analytics

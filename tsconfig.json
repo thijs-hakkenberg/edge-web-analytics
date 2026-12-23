@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": [
+      "ES2024"
+    ],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "@cloudflare/workers-types",
+      "@cloudflare/vitest-plugin/types",
+      "vite/client"
+    ],
+    "paths": {
+      "edge-web-analytics": [
+        "./src/index.ts"
+      ],
+      "edge-web-analytics/config": [
+        "./src/configuration.ts"
+      ],
+      "edge-web-analytics/adapters": [
+        "./src/adapters/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "tests",
+    "examples",
+    "vitest.config.ts"
+  ]
+}

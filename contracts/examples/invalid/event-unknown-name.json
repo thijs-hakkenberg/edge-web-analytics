@@ -1,0 +1,20 @@
+{
+  "schema": "analytics-event",
+  "value": {
+    "id": "p1:0",
+    "schema": 1,
+    "name": "mouse_moved",
+    "at": "2026-12-14T10:12:13Z",
+    "source": "hn",
+    "pageViewId": "p1",
+    "path": "/",
+    "country": "NL",
+    "device": "desktop",
+    "confidence": "confirmed",
+    "visitor": {
+      "newDay": true,
+      "newWeek": true,
+      "newMonth": true
+    }
+  }
+}

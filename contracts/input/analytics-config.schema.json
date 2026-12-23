@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/edge-web-analytics/analytics-config.schema.json",
+  "title": "Analytics configuration",
+  "description": "Everything that differs per site. Versioned with the site's code and changed through review (ADR 002, 011, 027).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site",
+    "sources",
+    "cohorts",
+    "funnels"
+  ],
+  "properties": {
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "homeCountry",
+        "basePath"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "homeCountry": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "basePath": {
+          "description": "Path prefix of the engine's own endpoints.",
+          "type": "string",
+          "pattern": "^/[^?#]*$",
+          "maxLength": 512
+        }
+      }
+    },
+    "sources": {
+      "description": "Source codes, as utm_source sends them. Any other code, or a referring site without one, is counted as other. Neither is direct.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+        "maxLength": 40
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "customEvents": {
+      "description": "Events the page script may report. An undeclared key or field is refused.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "flags": {
+      "description": "Yes-or-no facts kept in the cookie.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "id",
+          "on"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z]$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "on": {
+            "enum": [
+              "page_served",
+              "page_confirmed",
+              "page_classified",
+              "page_left",
+              "funnel_step",
+              "cohort_entered",
+              "returned",
+              "experiment_exposed",
+              "install_fetched",
+              "install_ran",
+              "widget_host_seen",
+              "widget_host_verified",
+              "pledge_made",
+              "fundraiser_clicked",
+              "external_total",
+              "custom"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/[^?#]*$",
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "landingGroups": {
+      "description": "Path patterns by landing group. A path that matches none is other.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^/[^?#]*$",
+          "maxLength": 512
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+        "maxLength": 40
+      }
+    },
+    "cohorts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "enum": [
+              "source",
+              "landing",
+              "region",
+              "engagement",
+              "variant"
+            ]
+          },
+          {
+            "type": "string",
+            "pattern": "^flag:[a-z0-9_-]+$"
+          }
+        ]
+      },
+      "uniqueItems": true
+    },
+    "cohortPairs": {
+      "description": "Combinations that may be stored. Each one needs a reason in review.",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+          "maxLength": 40
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "intent",
+          "audience"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "intent": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "audience": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+            "maxLength": 40
+          }
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^/[^?#]*$",
+        "maxLength": 512
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "variants",
+        "goal",
+        "samplePerVariant",
+        "ends"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+          "maxLength": 40
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]$"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "goal": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+\\.[a-z0-9_-]+$"
+        },
+        "samplePerVariant": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ends": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "funnels": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+        "maxLength": 40
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "version",
+          "steps"
+        ],
+        "properties": {
+          "code": {
+            "description": "One letter for this funnel in the cookie.",
+            "type": "string",
+            "pattern": "^[a-z]$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "on"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+                  "maxLength": 40
+                },
+                "on": {
+                  "enum": [
+                    "page_served",
+                    "page_confirmed",
+                    "page_classified",
+                    "page_left",
+                    "funnel_step",
+                    "cohort_entered",
+                    "returned",
+                    "experiment_exposed",
+                    "install_fetched",
+                    "install_ran",
+                    "widget_host_seen",
+                    "widget_host_verified",
+                    "pledge_made",
+                    "fundraiser_clicked",
+                    "external_total",
+                    "custom"
+                  ]
+                },
+                "key": {
+                  "description": "Which custom event.",
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+                  "maxLength": 40
+                },
+                "path": {
+                  "description": "Which page.",
+                  "type": "string",
+                  "pattern": "^/[^?#]*$",
+                  "maxLength": 512
+                },
+                "after": {
+                  "description": "Days that must have passed since the previous step.",
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "linked": {
+                  "description": "False when this step can't be tied to the previous one. Only totals are compared across it.",
+                  "type": "boolean"
+                },
+                "optional": {
+                  "description": "Counted on its own and never filled in from a later step.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 9
+          }
+        }
+      }
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "script",
+        "downloads",
+        "releaseBase",
+        "countedFiles",
+        "scriptTarget"
+      ],
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "^/[^?#]*$",
+          "maxLength": 512
+        },
+        "downloads": {
+          "description": "Path prefix of release downloads: <prefix>/<version>/<file>.",
+          "type": "string",
+          "pattern": "^/[^?#]*$",
+          "maxLength": 512
+        },
+        "releaseBase": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "countedFiles": {
+          "description": "Regular expression for the files that count as an install. A group named platform gives the platform.",
+          "type": "string",
+          "minLength": 1
+        },
+        "scriptTarget": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "marker"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/[^?#]*$",
+          "maxLength": 512
+        },
+        "marker": {
+          "description": "Where a site that runs the project publishes its marker.",
+          "type": "string",
+          "pattern": "^/[^?#]*$",
+          "maxLength": 512
+        }
+      }
+    },
+    "redirects": {
+      "description": "Outbound links that are counted. Targets are fixed here and never taken from a request.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^/[^?#]*$",
+        "maxLength": 512
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "to",
+          "event"
+        ],
+        "properties": {
+          "to": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "event": {
+            "const": "fundraiser_clicked"
+          }
+        }
+      }
+    }
+  }
+}

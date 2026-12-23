@@ -1,0 +1,13 @@
+{
+  "name": "simulation",
+  "main": "worker.ts",
+  "compatibility_date": "2026-08-01",
+  "durable_objects": { "bindings": [{ "name": "SITE", "class_name": "Site" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Site"] }],
+  // Secrets in a deployment. These protect nothing.
+  "vars": {
+    "TOKEN_KEY": "token-key-for-tests-only-0123456789",
+    "EVENT_KEY": "event-key-for-tests-only-0123456789",
+    "AGENT_KEY": "agent-key-for-tests-only-0123456789"
+  }
+}

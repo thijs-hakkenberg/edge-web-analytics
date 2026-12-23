@@ -1,0 +1,9 @@
+{
+  "schema": "tool-request",
+  "value": {
+    "tool": "query_metric",
+    "arguments": {
+      "sql": "SELECT 1"
+    }
+  }
+}

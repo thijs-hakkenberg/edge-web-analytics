@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/edge-web-analytics/script-report.schema.json",
+  "title": "Script report",
+  "description": "What the page script sends. The body is untrusted until its token is verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "token",
+    "type",
+    "sequence"
+  ],
+  "properties": {
+    "token": {
+      "description": "The signed page view token from the page's meta element.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "type": {
+      "enum": [
+        "confirmed",
+        "left",
+        "custom"
+      ]
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ],
+        "maxLength": 200
+      },
+      "maxProperties": 10
+    },
+    "path": {
+      "description": "The new path after an in-page navigation.",
+      "type": "string",
+      "pattern": "^/[^?#]*$",
+      "maxLength": 512
+    },
+    "sequence": {
+      "description": "Counts the reports of one page view, so that a repeat has the same event ID. Its maximum is all that one page view can need.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "visibleSeconds": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "custom"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "key"
+        ]
+      }
+    }
+  ]
+}

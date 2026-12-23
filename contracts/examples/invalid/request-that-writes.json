@@ -1,0 +1,7 @@
+{
+  "schema": "tool-request",
+  "value": {
+    "tool": "create_funnel",
+    "arguments": {}
+  }
+}
